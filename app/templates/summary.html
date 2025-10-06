@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отдел технического контроля</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <div class="circleImg headObj"><img src="{{ url_for('static', filename='settings.svg') }}" alt="settings"></div>
+        <h1 class="headObj HeadName">Отдел технического контроля</h1>
+        <div class="ACircleImg headObj"><img src="{{ url_for('static', filename='user.svg') }}" alt="user"></div>
+        <button onclick="window.location.href='{{ url_for('logout') }}'">Выйти</button>
+    </header>
+
+    <h1>
+        {{ summary.production_date }} было произведено {{ summary.produced_count }} платы типа {{ summary.motherboard_type }} на конвеере {{ summary.conveyor_lane }}
+    </h1>
+</body>
+
+</html>

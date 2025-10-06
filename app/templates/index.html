@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отдел технического контроля</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <div class="circleImg headObj"><img src="{{ url_for('static', filename='settings.svg') }}" alt="settings"></div>
+        <h1 class="headObj HeadName">Отдел технического контроля</h1>
+        <div class="ACircleImg headObj"><img src="{{ url_for('static', filename='user.svg') }}" alt="user"></div>
+        <button onclick="window.location.href='{{ url_for('logout') }}'">Выйти</button>
+    </header>
+
+    <div class="mainWrapp">
+        {% for key, value in sections.items() %}
+        <section class="wrappBox">
+            <h4 class="nameBox">{{ value }}</h4>
+            <form class="handleForm" action="{{ url_for('handle_form') }}", method="POST">
+                <input name="table_type" value="{{ key }}" type="hidden" />
+
+                <select name="action" id="mon">
+                    <option value="get">Получить</option>
+                    {% if role == "admin" %}
+            <!-- Пример открытия другой роли -->
+                    <option value="add">Добавить</option>
+                    {% endif %}
+                </select>
+
+                <select name="motherboard_type" id="mon">
+                    <option value="mon-2">mon-2</option>
+                    <option value="mon-2к">mon-2к</option>
+                    <option value="mon-4">mon-4</option>
+                    <option value="mon-5">mon-5</option>
+                    <option value="mon-6">mon-6</option>
+                    <option value="mon-7">mon-7</option>
+                </select>
+
+                <input type="date" name="production_date" id="datatata">
+
+                <select name="conveyor_lane" id="LZ">
+                    <option value="Л1">Л1</option>
+                    <option value="Л2">Л2</option>
+                    <option value="Л3">Л3</option>
+                </select>
+
+                <input type="text" name="produced_count" placeholder="Плат произведено">
+
+                <input type="submit" />
+            </form>
+        </section>
+        {% endfor %}
+    </div>
+</body>
+
+</html>
